@@ -48,7 +48,6 @@ fun Quadrant() {
 
     Column(
         modifier = Modifier
-        .padding(16.dp)
         .fillMaxSize()) {
         /*Division en deux .
         la partie du haut */
@@ -56,7 +55,6 @@ fun Quadrant() {
             QuadrantText(
                 compo = "Text composable",
                 message = "Displays text and follows the recommended Material Design guidelines.",
-                fontSize = 20.sp,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight(),
@@ -66,7 +64,6 @@ fun Quadrant() {
             QuadrantText(
                 compo = "Image composable",
                 message = "Creates a composable that lays out and draws a given Painter class object.",
-                fontSize = 20.sp,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight(),
@@ -78,7 +75,6 @@ fun Quadrant() {
             QuadrantText(
                 compo = "Row composable",
                 message = "A layout composable that places its children in a horizontal sequence.",
-                fontSize = 20.sp,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight(),
@@ -88,7 +84,6 @@ fun Quadrant() {
             QuadrantText(
                 compo = "Column composable",
                 message = "A layout composable that places its children in a vertical sequence.",
-                fontSize = 20.sp,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight(),
@@ -99,24 +94,30 @@ fun Quadrant() {
 }
 
 @Composable
-fun QuadrantText(compo: String, message: String, modifier: Modifier = Modifier, color: Color, fontSize: androidx.compose.ui.unit.TextUnit) {
+fun QuadrantText(
+    compo: String,
+    message: String,
+    modifier: Modifier = Modifier,
+    color: Color
+) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(color),
+            .background(color)
+            .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Text(
             text = compo,
             fontWeight = FontWeight.Bold,
-            fontSize = fontSize,
-            textAlign = TextAlign.Center,
+             fontSize = 17.sp,
+            textAlign = TextAlign.Justify,
             modifier = Modifier.padding(bottom = 16.dp)
         )
         Text(
             text = message,
-            textAlign = TextAlign.Center,
+            textAlign = TextAlign.Justify,
             modifier = Modifier.padding(horizontal = 10.dp)
         )
     }
